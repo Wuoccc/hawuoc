@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resources & Information</title>
+    <meta name="description" content="Trang thông tin và liên hệ." />
+    <!-- Preload fonts if needed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --line: rgba(255, 255, 255, 0.1);
+            --accent: #38bdf8;
+            --glass: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        /* Canvas hoa đào rơi */
+        #petalsCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Avatar Header Style mimicking typical "Link-in-bio" layouts */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            /* Animation handled by Animate.css classes in HTML */
+        }
+
+        .logo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            margin-bottom: 1rem;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Placeholder for actual logo image if available */
+        .logo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('photo/avatar.png') center/cover no-repeat;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nickname {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: -0.25rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Social Icons */
+        .socials {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            transition: all 0.2s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Link Cards */
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: skewX(-20deg) translateX(-150%);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            transform: skewX(-20deg) translateX(150%);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-text h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .card-text p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .card-arrow {
+            color: var(--muted);
+            opacity: 0.5;
+            transition: 0.2s;
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        /* ... existing styles ... */
+
+        /* New Portfolio Styles */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .section-header svg {
+            color: var(--accent);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Timeline (Education) */
+        .timeline-item {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 2px solid var(--glass-border);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .skill-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 48px;
+        }
+
+        .skill-icon img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        /* Experience Accordion */
+        details.exp-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        details.exp-card summary {
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.02);
+            transition: background 0.2s;
+        }
+
+        details.exp-card summary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        details.exp-card summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.exp-card summary::after {
+            content: '+';
+            font-size: 1.25rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+
+        details.exp-card[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .exp-content {
+            padding: 1.25rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--muted);
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .exp-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Project Grid overrides */
+        .project-meta {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .wrap {
+                padding-top: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+        <header class="animate__animated animate__fadeInDown">
+            <div class="logo animate__animated animate__bounceIn" role="img" aria-label="Logo"></div>
+            <h1>Hồ Anh Quốc</h1>
+            <p class="nickname">#ha.wuocc</p>
+            <p class="sub">Chia sẻ kiến thức, tài nguyên và công cụ hữu ích cho cộng đồng.</p>
+
+            <div class="socials">
+                <a href="https://www.facebook.com/hn.wuocc/" class="social-link animate__animated animate__zoomIn"
+                    style="animation-delay: 0.8s;" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+                    </svg>
+                </a>
+                <a href="https://github.com/Wuoccc" class="social-link animate__animated animate__zoomIn"
+                    style="animation-delay: 0.9s;" aria-label="Github">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="https://discord.gg/eM5JTS7d" class="social-link animate__animated animate__zoomIn"
+                    style="animation-delay: 1.0s;" aria-label="Discord">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.956 2.419-2.157 2.419z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- 1. Education Section -->
+        <div class="section-header animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 0 6-3 6-7"></path>
+            </svg>
+            <h2>Học Vấn</h2>
+        </div>
+        <div class="animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+            <div class="timeline-item">
+                <div class="timeline-date">2020 - 2024</div>
+                <div class="timeline-title">Cử nhân Digital Marketing</div>
+                <div class="timeline-desc">Đại học Văn Lang (VLU) • GPA: 2.99/4.0</div>
+            </div>
+
+        </div>
+
+        <!-- 2. Skills Section -->
+        <div class="section-header animate__animated animate__fadeInLeft" style="animation-delay: 0.4s;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                </path>
+            </svg>
+            <h2>Kỹ Năng</h2>
+        </div>
+        <div class="skills-grid animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/word.png" alt="Word">
+                </div>
+                <strong>MS Word</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/excel.png" alt="Excel">
+                </div>
+                <strong>MS Excel</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/powerpoint.png" alt="PowerPoint">
+                </div>
+                <strong>PowerPoint</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/canva.png" alt="Canva">
+                </div>
+                <strong>Canva Design</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/chatgpt.png" alt="AI">
+                </div>
+                <strong>AI</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <img src="photo/Google-Antigravity.png" alt="Antigravity">
+                </div>
+                <strong>Antigravity</strong>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🤝</div>
+                <strong>Teamwork</strong>
+            </div>
+        </div>
+
+        <!-- 3. Experience Section -->
+        <div class="section-header animate__animated animate__fadeInLeft" style="animation-delay: 0.6s;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                </path>
+            </svg>
+            <h2>Kinh Nghiệm</h2>
+        </div>
+        <div class="animate__animated animate__fadeInUp" style="animation-delay: 0.7s;">
+            <details class="exp-card" open>
+                <summary>
+                    <div>
+                        <div style="font-size: 1.05rem;">Công ty Cổ Phần Đầu Tư Điện Xanh (365Energy)</div>
+                        <div style="font-size: 0.85rem; color: var(--accent);">02/2025 - Hiện tại</div>
+                    </div>
+                </summary>
+                <div class="exp-content">
+                    <span class="exp-role">Vị trí: Nhân viên Trade Marketing</span>
+                    <ul style="padding-left: 1.2rem;">
+                        <li>Phát triển Kênh bán hàng & Mở rộng thị trường.</li>
+                        <li>Nghiên cứu Thị trường & Phân tích Cạnh tranh.</li>
+                        <li>Đào tạo & Hỗ trợ Đội ngũ Kinh doanh.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="exp-card">
+                <summary>
+                    <div>
+                        <div style="font-size: 1.05rem;">Công ty Cổ Phần Đầu Tư Điện Xanh (365Energy)</div>
+                        <div style="font-size: 0.85rem; color: var(--accent);">05/2024 - 02/2025</div>
+                    </div>
+                </summary>
+                <div class="exp-content">
+                    <span class="exp-role">Vị trí: Thực tập sinh Marketing</span>
+                    <ul style="padding-left: 1.2rem;">
+                        <li>Sáng tạo nội dung Đa phương tiện.</li>
+                        <li>Nghiên cứu & Dữ liệu thị trường.</li>
+                        <li>Vận hành & Sự kiện.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="exp-card">
+                <summary>
+                    <div>
+                        <div style="font-size: 1.05rem;">Công ty TNHH Thương mại Nhơn Mỹ</div>
+                        <div style="font-size: 0.85rem; color: var(--accent);">05/2022 - 10/2022</div>
+                    </div>
+                </summary>
+                <div class="exp-content">
+                    <span class="exp-role">Vị trí: Sale Marketing</span>
+                    <ul style="padding-left: 1.2rem;">
+                        <li>Thu thập & Sàng lọc Lead.</li>
+                        <li>Tư vấn & Chuyển đổi.</li>
+                        <li>Nuôi dưỡng & Tối ưu vòng đời khách hàng.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- 4. Projects/Products Section -->
+        <div class="section-header animate__animated animate__fadeInLeft" style="animation-delay: 0.8s;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            <h2>Sản Phẩm & Tài Liệu</h2>
+        </div>
+        <div class="grid animate__animated animate__fadeInUp" style="animation-delay: 0.9s;">
+            <a href="#" class="card">
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <div class="card-text">
+                        <h3>Dự án Website Cá nhân</h3>
+                        <p>Website portfolio tối ưu SEO & Performance</p>
+                        <div class="project-meta">
+                            <span class="tag">HTML/CSS</span>
+                            <span class="tag">Design</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <div class="card-text">
+                        <h3>Bộ tài liệu Excel nâng cao</h3>
+                        <p>Tổng hợp các hàm và dashboard mẫu</p>
+                        <div class="project-meta">
+                            <span class="tag">Office</span>
+                            <span class="tag">Document</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+
+        <footer class="animate__animated animate__fadeIn" style="animation-delay: 1s;">
+            <div>© <span id="year"></span> Hồ Anh Quốc. All rights reserved.</div>
+            <div style="margin-top: 5px; font-size: 12px; opacity: 0.6;">Designed with ❤️</div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // ====== Hoa đào rơi (Optimized Canvas) ======
+        const canvas = document.getElementById("petalsCanvas");
+        const ctx = canvas.getContext("2d", { alpha: true });
+
+        let width, height;
+        const petals = [];
+
+        // Configuration
+        const cfg = {
+            count: 40,
+            baseSpeed: 0.5, // Reduced speed for calmer effect
+            baseSize: 6
+        };
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            // Handle high DPI
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+
+        class Petal {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -20;
+                this.size = cfg.baseSize * (0.5 + Math.random());
+                this.speed = cfg.baseSpeed * (0.8 + Math.random() * 0.5);
+                this.vy = this.speed;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.05;
+                this.opacity = 0.4 + Math.random() * 0.5;
+
+                // Colors: pink/peach shades
+                const hue = 340 + Math.random() * 20;
+                this.color = `hsla(${hue}, 80%, 75%, ${this.opacity})`;
+            }
+
+            update() {
+                this.y += this.vy;
+                this.x += this.vx + Math.sin(this.y * 0.01) * 0.3;
+                this.angle += this.spin;
+
+                if (this.y > height + 20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+
+                // Draw petal shape
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 1.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Initialize petals
+        for (let i = 0; i < cfg.count; i++) {
+            petals.push(new Petal());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+
+    </script>
+</body>
+
+</html>
